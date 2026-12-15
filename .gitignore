@@ -1,0 +1,6 @@
+.vulndetector_cache/
+reports/
+downloads/
+__pycache__/
+*.pyc
+.pytest_cache/
