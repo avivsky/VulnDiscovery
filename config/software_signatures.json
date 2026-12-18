@@ -1,0 +1,301 @@
+[
+  {
+    "id": "google_chrome",
+    "name": "Google Chrome",
+    "vendor": "google",
+    "product": "chrome",
+    "icon": "chrome",
+    "primary_patterns": [
+      "(?i)[\\\\/]Google[\\\\/]Chrome[\\\\/]Application[\\\\/](\\d+\\.\\d+\\.\\d+\\.\\d+)[\\\\/]chrome\\.exe$",
+      "(?i)[\\\\/]Google[\\\\/]Chrome[\\\\/]Application[\\\\/]chrome\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)[\\\\/]Google[\\\\/]Chrome[\\\\/]Application[\\\\/](\\d+\\.\\d+\\.\\d+\\.\\d+)[\\\\/]",
+      "(?i)ChromeStandaloneSetup.*?(\\d+\\.\\d+\\.\\d+\\.\\d+)\\.exe$"
+    ]
+  },
+  {
+    "id": "microsoft_edge",
+    "name": "Microsoft Edge",
+    "vendor": "microsoft",
+    "product": "edge",
+    "icon": "edge",
+    "primary_patterns": [
+      "(?i)[\\\\/]Microsoft[\\\\/]Edge[\\\\/]Application[\\\\/](\\d+\\.\\d+\\.\\d+\\.\\d+)[\\\\/]msedge\\.exe$",
+      "(?i)[\\\\/]Microsoft[\\\\/]Edge[\\\\/]Application[\\\\/]msedge\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)[\\\\/]Microsoft[\\\\/]Edge[\\\\/]Application[\\\\/](\\d+\\.\\d+\\.\\d+\\.\\d+)[\\\\/]"
+    ]
+  },
+  {
+    "id": "mozilla_firefox",
+    "name": "Mozilla Firefox",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "icon": "firefox",
+    "primary_patterns": [
+      "(?i)[\\\\/]Mozilla Firefox[\\\\/]firefox\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)[\\\\/]Mozilla Firefox[\\\\/](\\d+\\.\\d+(?:\\.\\d+)?)\\.manifest$",
+      "(?i)Firefox Setup (\\d+\\.\\d+(?:\\.\\d+)?)\\.exe$"
+    ]
+  },
+  {
+    "id": "adobe_acrobat_reader",
+    "name": "Adobe Acrobat Reader DC",
+    "vendor": "adobe",
+    "product": "acrobat_reader",
+    "icon": "adobe",
+    "primary_patterns": [
+      "(?i)[\\\\/]Adobe[\\\\/]Acrobat(?: Reader)?(?: DC)?[\\\\/]Acrobat[\\\\/]AcroRd32\\.exe$",
+      "(?i)[\\\\/]Adobe[\\\\/]Acrobat(?: Reader)?(?: DC)?[\\\\/]Acrobat[\\\\/]Acrobat\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)AcroRdrDC(\\d{4})(\\d{3})(\\d{5})",
+      "(?i)AcrobatDCx64Upd(\\d{2})(\\d{3})(\\d{5})",
+      "(?i)[\\\\/]Adobe[\\\\/]Acrobat.*?[\\\\/](\\d{2,4}\\.\\d+\\.\\d+)[\\\\/]"
+    ]
+  },
+  {
+    "id": "winrar",
+    "name": "WinRAR",
+    "vendor": "rarlab",
+    "product": "winrar",
+    "icon": "winrar",
+    "primary_patterns": [
+      "(?i)[\\\\/]WinRAR[\\\\/]WinRAR\\.exe$",
+      "(?i)[\\\\/]WinRAR[\\\\/]Rar\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)winrar-x(?:64|32)-(\\d)(\\d{2})(?:[a-z])?\\.exe$",
+      "(?i)wrar(\\d)(\\d{2})\\.exe$"
+    ]
+  },
+  {
+    "id": "seven_zip",
+    "name": "7-Zip",
+    "vendor": "7-zip",
+    "product": "7-zip",
+    "icon": "7zip",
+    "primary_patterns": [
+      "(?i)[\\\\/]7-Zip[\\\\/]7zFM\\.exe$",
+      "(?i)[\\\\/]7-Zip[\\\\/]7z\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)7z(\\d{2})(\\d{2})(?:-x64|-x86)?\\.(?:exe|msi)$"
+    ]
+  },
+  {
+    "id": "vlc_media_player",
+    "name": "VLC Media Player",
+    "vendor": "videolan",
+    "product": "vlc_media_player",
+    "icon": "vlc",
+    "primary_patterns": [
+      "(?i)[\\\\/]VideoLAN[\\\\/]VLC[\\\\/]vlc\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)vlc-(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)-win(?:64|32)\\.exe$"
+    ]
+  },
+  {
+    "id": "notepad_plus_plus",
+    "name": "Notepad++",
+    "vendor": "notepad-plus-plus",
+    "product": "notepad\\+\\+",
+    "icon": "notepad",
+    "primary_patterns": [
+      "(?i)[\\\\/]Notepad\\+\\+[\\\\/]notepad\\+\\+\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)npp\\.(\\d+\\.\\d+(?:\\.\\d+)?)\\.Installer(?:\\.x64)?\\.exe$"
+    ]
+  },
+  {
+    "id": "wireshark",
+    "name": "Wireshark",
+    "vendor": "wireshark",
+    "product": "wireshark",
+    "icon": "wireshark",
+    "primary_patterns": [
+      "(?i)[\\\\/]Wireshark[\\\\/]Wireshark\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)Wireshark-(?:win64-)?(\\d+\\.\\d+\\.\\d+)\\.exe$"
+    ]
+  },
+  {
+    "id": "putty",
+    "name": "PuTTY",
+    "vendor": "putty",
+    "product": "putty",
+    "icon": "terminal",
+    "primary_patterns": [
+      "(?i)[\\\\/]PuTTY[\\\\/]putty\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)putty-(?:64bit-)?(\\d+\\.\\d+)-installer\\.msi$"
+    ]
+  },
+  {
+    "id": "filezilla",
+    "name": "FileZilla Client",
+    "vendor": "filezilla-project",
+    "product": "filezilla_client",
+    "icon": "network",
+    "primary_patterns": [
+      "(?i)[\\\\/]FileZilla FTP Client[\\\\/]filezilla\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)FileZilla_(\\d+\\.\\d+\\.\\d+)_win64-setup\\.exe$"
+    ]
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "vendor": "python",
+    "product": "python",
+    "icon": "python",
+    "primary_patterns": [
+      "(?i)[\\\\/]Python(\\d)(\\d{2})(?:-32)?[\\\\/]python\\.exe$",
+      "(?i)[\\\\/]Programs[\\\\/]Python[\\\\/]Python(\\d)(\\d{2})[\\\\/]python\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)python-(\\d+\\.\\d+\\.\\d+)(?:-amd64)?\\.exe$"
+    ]
+  },
+  {
+    "id": "java_jdk",
+    "name": "Oracle Java / OpenJDK",
+    "vendor": "oracle",
+    "product": "jdk",
+    "icon": "java",
+    "primary_patterns": [
+      "(?i)[\\\\/]Java[\\\\/](?:jdk|jre)-?([\\d._u+-]+)[\\\\/]bin[\\\\/]java\\.exe$",
+      "(?i)[\\\\/]Eclipse Adoptium[\\\\/](?:jdk|jre)-([\\d.+]+)-hotspot[\\\\/]bin[\\\\/]java\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)(?:jdk|jre)-([\\d._u+-]+)[_-]windows"
+    ]
+  },
+  {
+    "id": "git_windows",
+    "name": "Git for Windows",
+    "vendor": "git_for_windows_project",
+    "product": "git_for_windows",
+    "icon": "git",
+    "primary_patterns": [
+      "(?i)[\\\\/]Git[\\\\/]cmd[\\\\/]git\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)Git-(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)-64-bit\\.exe$"
+    ]
+  },
+  {
+    "id": "vscode",
+    "name": "Visual Studio Code",
+    "vendor": "microsoft",
+    "product": "visual_studio_code",
+    "icon": "vscode",
+    "primary_patterns": [
+      "(?i)[\\\\/]Microsoft VS Code[\\\\/]Code\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)VSCodeUserSetup-x64-(\\d+\\.\\d+\\.\\d+)\\.exe$",
+      "(?i)VSCodeSetup-x64-(\\d+\\.\\d+\\.\\d+)\\.exe$"
+    ]
+  },
+  {
+    "id": "anydesk",
+    "name": "AnyDesk",
+    "vendor": "anydesk",
+    "product": "anydesk",
+    "icon": "remote",
+    "primary_patterns": [
+      "(?i)[\\\\/]AnyDesk[\\\\/]AnyDesk\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)AnyDesk-(\\d+\\.\\d+\\.\\d+)\\.exe$"
+    ]
+  },
+  {
+    "id": "teamviewer",
+    "name": "TeamViewer",
+    "vendor": "teamviewer",
+    "product": "teamviewer",
+    "icon": "remote",
+    "primary_patterns": [
+      "(?i)[\\\\/]TeamViewer[\\\\/]TeamViewer\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)TeamViewer_Setup_x64-(\\d+\\.\\d+\\.\\d+)\\.exe$"
+    ]
+  },
+  {
+    "id": "zoom",
+    "name": "Zoom Workplace",
+    "vendor": "zoom",
+    "product": "zoom",
+    "icon": "video",
+    "primary_patterns": [
+      "(?i)[\\\\/]Zoom[\\\\/]bin[\\\\/]Zoom\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)[\\\\/]Zoom[\\\\/](?:bin_)?(\\d+\\.\\d+\\.\\d+)[\\\\/]"
+    ]
+  },
+  {
+    "id": "winscp",
+    "name": "WinSCP",
+    "vendor": "winscp",
+    "product": "winscp",
+    "icon": "network",
+    "primary_patterns": [
+      "(?i)[\\\\/]WinSCP[\\\\/]WinSCP\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)WinSCP-(\\d+\\.\\d+(?:\\.\\d+)?)-Setup\\.exe$"
+    ]
+  },
+  {
+    "id": "keepass",
+    "name": "KeePass Password Safe",
+    "vendor": "keepass",
+    "product": "keepass",
+    "icon": "shield",
+    "primary_patterns": [
+      "(?i)[\\\\/]KeePass Password Safe 2[\\\\/]KeePass\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)KeePass-(\\d+\\.\\d+(?:\\.\\d+)?)-Setup\\.exe$"
+    ]
+  },
+  {
+    "id": "openssl",
+    "name": "OpenSSL",
+    "vendor": "openssl",
+    "product": "openssl",
+    "icon": "shield",
+    "primary_patterns": [
+      "(?i)[\\\\/]OpenSSL(?:-Win64|-Win32)?[\\\\/]bin[\\\\/]openssl\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)Win64OpenSSL-(\\d+_\\d+_\\d+[a-z]?)\\.exe$"
+    ]
+  },
+  {
+    "id": "vmware_workstation",
+    "name": "VMware Workstation",
+    "vendor": "vmware",
+    "product": "workstation",
+    "icon": "vm",
+    "primary_patterns": [
+      "(?i)[\\\\/]VMware[\\\\/]VMware Workstation[\\\\/]vmware\\.exe$"
+    ],
+    "version_hint_patterns": [
+      "(?i)VMware-workstation-full-(\\d+\\.\\d+\\.\\d+)-\\d+\\.exe$"
+    ]
+  }
+]

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVE Security Checker — VulnDiscovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-logo" title="VulnDiscovery">
+          <svg width="56" height="62" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldGrad" x1="8" y1="4" x2="56" y2="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#1D4ED8"/>
+              </linearGradient>
+              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <path d="M32 4L8 14V33C8 49.5 18.2 64.4 32 68C45.8 64.4 56 49.5 56 33V14L32 4Z"
+                  stroke="url(#shieldGrad)" stroke-width="3.5" fill="rgba(14, 165, 233, 0.08)" filter="url(#glow)"/>
+            <circle cx="30" cy="33" r="10.5" stroke="#38BDF8" stroke-width="3.2"/>
+            <line x1="38" y1="41" x2="46" y2="49" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" data-view="scan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+            </svg>
+            <span>Scan</span>
+          </button>
+
+          <button class="nav-item" data-view="history">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+              <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+            </svg>
+            <span>History</span>
+          </button>
+
+          <button class="nav-item" data-view="settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>Settings</span>
+          </button>
+
+          <button class="nav-item" data-view="about">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span>About</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="padlock-shield">
+          <svg width="58" height="64" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L8 14V33C8 49.5 18.2 64.4 32 68C45.8 64.4 56 49.5 56 33V14L32 4Z"
+                  stroke="#0284C7" stroke-width="2.5" fill="rgba(2, 132, 199, 0.14)"/>
+            <rect x="22" y="32" width="20" height="16" rx="3" fill="#0EA5E9"/>
+            <path d="M26 32V26C26 22.686 28.686 20 32 20C35.314 20 38 22.686 38 26V32"
+                  stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="39" r="2" fill="#081229"/>
+            <line x1="32" y1="41" x2="32" y2="44" stroke="#081229" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="sidebar-tagline">Stay Secure.<br/>Stay Updated.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Subtle Cyber Mesh Graphic in Top-Right -->
+      <div class="header-mesh" aria-hidden="true">
+        <svg width="460" height="190" viewBox="0 0 460 190" fill="none">
+          <path d="M40 160 C 160 40, 290 170, 450 25" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.2"/>
+          <path d="M90 180 C 210 60, 320 150, 460 55" stroke="rgba(59, 130, 246, 0.22)" stroke-width="1"/>
+          <path d="M140 190 C 250 85, 350 130, 460 85" stroke="rgba(14, 165, 233, 0.2)" stroke-width="1"/>
+          <circle cx="230" cy="108" r="2.5" fill="#38BDF8" opacity="0.6"/>
+          <circle cx="315" cy="96" r="2" fill="#60A5FA" opacity="0.5"/>
+          <circle cx="385" cy="64" r="3" fill="#38BDF8" opacity="0.7"/>
+          <circle cx="420" cy="42" r="2.2" fill="#93C5FD" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <!-- VIEW 1: SCAN -->
+      <section id="view-scan" class="view-section active">
+        <header class="page-header">
+          <h1>CVE Security Checker</h1>
+          <p>Scan your system against known CVEs from a software inventory PDF</p>
+        </header>
+
+        <!-- Step 1 & Step 2 Card -->
+        <div class="glass-card setup-card">
+          <div class="setup-grid">
+            <!-- Step 1 -->
+            <div class="setup-col">
+              <div class="step-header">
+                <span class="step-badge">1</span>
+                <h2>Upload PDF File</h2>
+              </div>
+
+              <div id="dropzone" class="dropzone" tabindex="0">
+                <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden />
+                <div class="dropzone-icon">
+                  <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <path d="M12 6H28L38 16V40C38 41.1046 37.1046 42 36 42H12C10.8954 42 10 41.1046 10 40V8C10 6.89543 10.8954 6 12 6Z" fill="#E2E8F0"/>
+                    <path d="M28 6L38 16H28V6Z" fill="#94A3B8"/>
+                    <circle cx="35" cy="34" r="10" fill="#0EA5E9"/>
+                    <path d="M35 39V29M35 29L31 33M35 29L39 33" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p id="dropzoneLabel" class="dropzone-main-text">Drag &amp; drop your PDF here</p>
+                <span class="dropzone-or">or</span>
+                <div class="dropzone-actions">
+                  <button type="button" id="browseBtn" class="btn-browse">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    Browse Files
+                  </button>
+                  <button type="button" id="demoBtn" class="btn-demo" title="Test immediately with a generated multi-page Antivirus scan PDF">
+                    Try Sample Report
+                  </button>
+                </div>
+                <div id="selectedFilePill" class="selected-file-pill hidden"></div>
+              </div>
+            </div>
+
+            <div class="vertical-divider"></div>
+
+            <!-- Step 2 -->
+            <div class="setup-col">
+              <div class="step-header">
+                <span class="step-badge">2</span>
+                <h2>Select CVE Severity Level</h2>
+              </div>
+
+              <div class="severity-selector" role="radiogroup" aria-label="Select CVE Severity Level">
+                <button type="button" class="sev-option" data-severity="LOW">
+                  <span class="sev-dot dot-low"></span>
+                  <span>Low</span>
+                </button>
+                <button type="button" class="sev-option active" data-severity="MEDIUM">
+                  <span class="sev-dot dot-medium"></span>
+                  <span>Medium</span>
+                </button>
+                <button type="button" class="sev-option" data-severity="HIGH">
+                  <span class="sev-dot dot-high"></span>
+                  <span>High</span>
+                </button>
+                <button type="button" class="sev-option" data-severity="CRITICAL">
+                  <span class="sev-dot dot-critical"></span>
+                  <span>Critical</span>
+                </button>
+              </div>
+
+              <p class="severity-hint">
+                <span class="info-pill">i</span>
+                Only CVEs with the selected severity level or higher will be shown.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Run Checking CTA -->
+        <div class="cta-wrapper">
+          <button type="button" id="runCheckBtn" class="btn-run-check">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>RUN CHECKING</span>
+          </button>
+        </div>
+
+        <!-- Streaming Progress Bar (Visible during 10K-30K page scan) -->
+        <div id="progressCard" class="glass-card progress-card hidden">
+          <div class="progress-top">
+            <span id="progressStageText">Streaming PDF pages...</span>
+            <span id="progressPercentText">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progressPagesText">Pages: 0 / 0</span>
+            <span id="progressAppsText">Detected Software: 0</span>
+          </div>
+        </div>
+
+        <!-- Scan Results Card -->
+        <div id="resultsCard" class="glass-card results-card">
+          <div class="results-header">
+            <div class="results-title-group">
+              <div class="status-check-circle">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <h2>Scan Results</h2>
+                <p id="resultsSubtitle">Upload an Antivirus full-disk scan PDF or click "Try Sample Report" to start</p>
+              </div>
+            </div>
+
+            <div class="scan-timestamp" id="scanTimestamp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Ready to scan</span>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Application</th>
+                  <th>Version (Installed)</th>
+                  <th>CVE ID</th>
+                  <th>Severity</th>
+                  <th>Fixed Version</th>
+                  <th style="width: 44px;"></th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody">
+                <tr class="empty-row">
+                  <td colspan="6">
+                    No scan results yet. Select a PDF file (up to 30,000+ pages) and click <strong>RUN CHECKING</strong>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer Summary Bar -->
+          <div class="results-footer">
+            <div class="footer-stats">
+              <span class="total-vulns">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="12" width="4" height="9" rx="1"/>
+                  <rect x="10" y="7" width="4" height="14" rx="1"/>
+                  <rect x="17" y="3" width="4" height="18" rx="1"/>
+                </svg>
+                <strong id="totalVulnsCount">0 Vulnerabilities Found</strong>
+              </span>
+              <span class="footer-sep">|</span>
+              <span class="stat-pill"><span class="sev-dot dot-critical"></span> <span id="countCritical">0 Critical</span></span>
+              <span class="stat-pill"><span class="sev-dot dot-high"></span> <span id="countHigh">0 High</span></span>
+              <span class="stat-pill"><span class="sev-dot dot-medium"></span> <span id="countMedium">0 Medium</span></span>
+              <span class="stat-pill" id="statLowWrap" style="display:none;"><span class="sev-dot dot-low"></span> <span id="countLow">0 Low</span></span>
+            </div>
+
+            <button type="button" id="exportReportBtn" class="btn-export" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Export Report</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: HISTORY -->
+      <section id="view-history" class="view-section">
+        <header class="page-header">
+          <h1>Scan History</h1>
+          <p>Review and reload previous Antivirus PDF inventory vulnerability scans</p>
+        </header>
+        <div class="glass-card">
+          <div id="historyList" class="history-list">
+            <p class="muted-text">Loading scan history...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SETTINGS -->
+      <section id="view-settings" class="view-section">
+        <header class="page-header">
+          <h1>Settings &amp; Offline Feeds</h1>
+          <p>Configure NVD API credentials, air-gapped offline mode, and software detection signatures</p>
+        </header>
+
+        <div class="settings-grid">
+          <div class="glass-card">
+            <h3 class="card-section-title">NVD API &amp; Cache Configuration</h3>
+            <div class="form-group">
+              <label for="nvdApiKeyInput">NVD API Key (Optional — increases rate limit to 50 req / 30s)</label>
+              <input type="password" id="nvdApiKeyInput" class="cyber-input" placeholder="Enter NIST NVD API Key..." />
+            </div>
+            <div class="form-group checkbox-row">
+              <input type="checkbox" id="offlineModeCheckbox" />
+              <label for="offlineModeCheckbox">Air-Gapped / Offline Mode (Use local SQLite CVE database only)</label>
+            </div>
+            <button type="button" id="saveSettingsBtn" class="btn-browse">Save Settings</button>
+            <span id="settingsStatusMsg" class="status-msg"></span>
+          </div>
+
+          <div class="glass-card">
+            <h3 class="card-section-title">Import Offline NVD JSON 2.0 Feed</h3>
+            <p class="muted-text" style="margin-bottom:14px;">
+              For isolated networks without internet access, upload an NVD CVE 2.0 feed (<code>.json</code> or <code>.json.gz</code>) to update the local Fixed Version database.
+            </p>
+            <input type="file" id="nvdFeedInput" accept=".json,.gz" class="cyber-input" style="margin-bottom:12px;" />
+            <button type="button" id="importFeedBtn" class="btn-browse">Import Feed into SQLite</button>
+            <span id="feedStatusMsg" class="status-msg"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ABOUT -->
+      <section id="view-about" class="view-section">
+        <header class="page-header">
+          <h1>About VulnDiscovery</h1>
+          <p>High-throughput offline/online CVE &amp; Fixed Version discovery from Antivirus full-disk scan PDFs</p>
+        </header>
+        <div class="glass-card about-card">
+          <h3>Engineered for 10,000 – 30,000+ Page Antivirus Reports</h3>
+          <ul class="about-list">
+            <li><strong>Streaming C-Level PDF Extraction (PyMuPDF):</strong> Processes tens of thousands of pages in seconds with constant $O(1)$ memory usage.</li>
+            <li><strong>Two-Stage Noise Filtering:</strong> Skips millions of OS/media/DLL entries immediately while extracting executable paths, manifests, and installer artifacts.</li>
+            <li><strong>Exact Fixed Version Resolution:</strong> Evaluates NIST NVD CPE version ranges (<code>versionEndExcluding</code> / <code>versionEndIncluding</code>) using multi-segment numeric version comparison.</li>
+            <li><strong>Air-Gapped Ready:</strong> Caches CVE definitions in local SQLite and supports manual NVD JSON feed imports for isolated OT/enterprise environments.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
